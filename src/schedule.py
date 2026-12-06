@@ -1,5 +1,7 @@
 """F3: personal timetable and free-slot search."""
 
+from datetime import date
+
 from src.cli import CommandError, command
 from src.data_management import DAY_NAMES, DAYS, PERIODS, courses, students
 
@@ -24,9 +26,15 @@ def build_schedule(student_id: str) -> Timetable:
     return table
 
 
-def add_activity(table, code, day, periods):
+def add_activity(table: Timetable, code: str, day: date, periods: list[str]) -> None:
+    """Put a one-time activity in the slots of its weekday and periods.
+
+    date.isoweekday() gives 1 (Monday) to 7 (Sunday), the same day codes
+    that the courses use.
+    """
+    weekday = str(day.isoweekday())
     for period in periods:
-        table[str(day.isoweekday()) + period].append(code)
+        table[weekday + period].append(code)
 
 
 def find_conflicts(table: Timetable) -> list[tuple[str, list[str]]]:
