@@ -24,6 +24,11 @@ def build_schedule(student_id: str) -> Timetable:
     return table
 
 
+def add_activity(table, code, day, periods):
+    for period in periods:
+        table[str(day.isoweekday()) + period].append(code)
+
+
 def find_conflicts(table: Timetable) -> list[tuple[str, list[str]]]:
     """Return every slot that holds two or more courses, ordered by day and period."""
     return [(time, codes) for time, codes in table.items() if len(codes) > 1]
