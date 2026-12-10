@@ -34,7 +34,8 @@ def add_activity(table: Timetable, code: str, day: date, periods: list[str]) -> 
     """
     weekday = str(day.isoweekday())
     for period in periods:
-        table[weekday + period].append(code)
+        if code not in table[weekday + period]:
+            table[weekday + period].append(code)
 
 
 def find_conflicts(table: Timetable) -> list[tuple[str, list[str]]]:
