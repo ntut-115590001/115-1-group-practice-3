@@ -60,6 +60,18 @@ def check_time(time: str) -> bool:
 
 def add_course(code: str, name: str, credit: int, teachers: list[str],
                sections: list[tuple[list[str], str]], limit: int) -> None:
+    if code in courses:
+        raise ValueError(f'課號 {code} 已存在！')
+    if credit <= 0:
+        raise ValueError('學分必須是正整數！')
+    if limit < 1:
+        raise ValueError('人數上限不得小於 1！')
+    for times, room in sections:
+        if not times or not room:
+            raise ValueError('每個時段都需要節次與教室！')
+        for t in times:
+            if not check_time(t):
+                raise ValueError(f'無效的時段：{t}')
     courses[code] = Course(name, credit, teachers, sections, limit)
 
 
