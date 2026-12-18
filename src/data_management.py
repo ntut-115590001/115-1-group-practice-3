@@ -61,7 +61,7 @@ def check_time(time: str) -> bool:
 def add_course(code: str, name: str, credit: int, teachers: list[str],
                sections: list[tuple[list[str], str]], limit: int) -> None:
     courses[code] = Course(name, credit, teachers, sections, limit)
-    
+
 
 @command('course_add')
 def course_add(code: str, name: str, credit: str, teachers: str,

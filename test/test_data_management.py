@@ -39,7 +39,7 @@ class TestDataManagement(unittest.TestCase):
         self.assertEqual(course.sections, [(['13', '14'], 'R101'), (['2a'], 'R205')])
         self.assertEqual(course.student_limit, 40)
 
-        
+
     def test_add_course_function_without_text_or_print(self):
         dm.add_course('CS101', 'Intro', 3, ['Lin'], [(['13', '14'], 'R101')], 40)
         course = dm.courses['CS101']
