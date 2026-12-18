@@ -48,6 +48,27 @@ class TestDataManagement(unittest.TestCase):
         self.assertEqual(course.student_limit, 40)
         self.assertEqual(self.output(), '')
 
+    def test_add_course_rejects_duplicate_code(self):
+        self.add_course('CS101')
+        with self.assertRaises(ValueError):
+            dm.add_course('CS101', 'Other', 3, ['Lin'], [(['13'], 'R101')], 40)
+        self.assertEqual(dm.courses['CS101'].name, 'Intro')
+
+    def test_add_course_rejects_non_positive_credit(self):
+        with self.assertRaises(ValueError):
+            dm.add_course('CS101', 'Intro', 0, ['Lin'], [(['13'], 'R101')], 40)
+        self.assertNotIn('CS101', dm.courses)
+
+    def test_add_course_rejects_limit_below_one(self):
+        with self.assertRaises(ValueError):
+            dm.add_course('CS101', 'Intro', 3, ['Lin'], [(['13'], 'R101')], 0)
+        self.assertNotIn('CS101', dm.courses)
+
+    def test_add_course_rejects_invalid_period(self):
+        with self.assertRaises(ValueError):
+            dm.add_course('CS101', 'Intro', 3, ['Lin'], [(['8z'], 'R101')], 40)
+        self.assertNotIn('CS101', dm.courses)
+
     def test_serialize_roundtrip(self):
         dm.course_add('CS101', 'Intro', '3', 'Lin,Wang', '13,14@R101;2a@R205', '40')
         course = dm.courses['CS101']
