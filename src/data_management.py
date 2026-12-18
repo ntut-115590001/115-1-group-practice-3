@@ -59,9 +59,8 @@ def check_time(time: str) -> bool:
 
 
 def add_course(code: str, name: str, credit: int, teachers: list[str],
-                sections: list[tuple[list[str],str]], limit: int)-> None:
-    courses[code] = Course(name, credit, teachers,
-                            sections, limit)
+               sections: list[tuple[list[str], str]], limit: int) -> None:
+    courses[code] = Course(name, credit, teachers, sections, limit)
     
 
 @command('course_add')
@@ -97,8 +96,8 @@ def course_add(code: str, name: str, credit: str, teachers: str,
             if not check_time(t):
                 raise CommandError(f'無效的時段：{t}')
 
-    courses[code] = Course(name, credit_n, split_map(teachers, sep=','),
-                           section_list, limit_n)
+    add_course(code, name, credit_n, split_map(teachers, sep=','),
+               section_list, limit_n)
     print(f'已新增課程 {code}。')
 
 
