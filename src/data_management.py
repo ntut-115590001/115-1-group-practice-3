@@ -224,6 +224,11 @@ def enrolled_count(course_code: str) -> int:
     return sum(course_code in s.course_ids for s in students.values())
 
 
+def add_student(student_id: str, name: str, class_ids: list[str],
+                course_ids: list[str]) -> None:
+    students[student_id] = Student(name, class_ids, course_ids)
+
+
 @command('student_add')
 def student_add(student_id: str, name: str, class_ids: str,
                 course_ids: str = '') -> None:
