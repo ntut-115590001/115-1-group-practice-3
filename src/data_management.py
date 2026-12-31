@@ -363,6 +363,11 @@ def student_delete(student_id: str) -> None:
     print(f'已刪除學生 {student_id}。')
 
 
+def add_class(class_id: str, name: str, credit_limit: int,
+              required: list[str]) -> None:
+    classes[class_id] = ClassGroup(name, credit_limit, required)
+
+
 @command('class_add')
 def class_add(class_id: str, name: str, credit_limit: str,
               required: str = '') -> None:
