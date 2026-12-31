@@ -78,6 +78,7 @@ class TestDataManagement(unittest.TestCase):
 
     def test_add_student_function_without_text_or_print(self):
         self.add_class('CS1')
+        self.clear_output()
         dm.add_student('S001', 'Ana', ['CS1'], [])
         student = dm.students['S001']
         self.assertEqual(student.name, 'Ana')
