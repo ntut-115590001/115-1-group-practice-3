@@ -69,6 +69,13 @@ class TestDataManagement(unittest.TestCase):
             dm.add_course('CS101', 'Intro', 3, ['Lin'], [(['8z'], 'R101')], 40)
         self.assertNotIn('CS101', dm.courses)
 
+    def test_add_class_function_without_text_or_print(self):
+        dm.add_class('CS1', 'Computer Science', 25, [])
+        group = dm.classes['CS1']
+        self.assertEqual(group.name, 'Computer Science')
+        self.assertEqual(group.credit_limit, 25)
+        self.assertEqual(self.output(), '')        
+
     def test_serialize_roundtrip(self):
         dm.course_add('CS101', 'Intro', '3', 'Lin,Wang', '13,14@R101;2a@R205', '40')
         course = dm.courses['CS101']
