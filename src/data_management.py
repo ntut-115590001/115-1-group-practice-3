@@ -248,7 +248,7 @@ def student_add(student_id: str, name: str, class_ids: str,
             raise CommandError(f'課程 {c} 不存在！')
         if enrolled_count(c) >= courses[c].student_limit:
             raise CommandError(f'課程 {c} 已額滿！')
-    students[student_id] = Student(name, class_list, course_list)
+    add_student(student_id, name, class_list, course_list)
     print(f'已新增學生 {student_id}。')
 
 
