@@ -74,7 +74,7 @@ class TestDataManagement(unittest.TestCase):
         group = dm.classes['CS1']
         self.assertEqual(group.name, 'Computer Science')
         self.assertEqual(group.credit_limit, 25)
-        self.assertEqual(self.output(), '')        
+        self.assertEqual(self.output(), '')
 
     def test_add_student_function_without_text_or_print(self):
         self.add_class('CS1')
