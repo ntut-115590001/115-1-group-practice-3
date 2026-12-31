@@ -76,6 +76,15 @@ class TestDataManagement(unittest.TestCase):
         self.assertEqual(group.credit_limit, 25)
         self.assertEqual(self.output(), '')        
 
+    def test_add_student_function_without_text_or_print(self):
+        self.add_class('CS1')
+        dm.add_student('S001', 'Ana', ['CS1'], [])
+        student = dm.students['S001']
+        self.assertEqual(student.name, 'Ana')
+        self.assertEqual(student.class_ids, ['CS1'])
+        self.assertEqual(student.course_ids, [])
+        self.assertEqual(self.output(), '')
+
     def test_serialize_roundtrip(self):
         dm.course_add('CS101', 'Intro', '3', 'Lin,Wang', '13,14@R101;2a@R205', '40')
         course = dm.courses['CS101']
