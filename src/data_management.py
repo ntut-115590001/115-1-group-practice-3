@@ -382,7 +382,7 @@ def class_add(class_id: str, name: str, credit_limit: str,
     for c in required_list:
         if c not in courses:
             raise CommandError(f'課程 {c} 不存在！')
-    classes[class_id] = ClassGroup(name, limit, required_list)
+    add_class(class_id, name, limit, required_list)
     print(f'已新增系級 {class_id}。')
 
 
